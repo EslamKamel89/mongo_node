@@ -18,6 +18,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get("/", (req, res) => {
+  res.status(200).json({ status: "ok", service: "goals-backend" });
+});
+
 app.get("/goals", async (req, res) => {
   console.log("TRYING TO FETCH GOALS");
   try {
